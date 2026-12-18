@@ -43,12 +43,7 @@ const sumaCzerwony = wejscia.filter((w) => w.szlak === 'czerwony').reduce((a, w)
 // --- pokoje: informacja zapisana wyłącznie kolorem ---
 const pokoje = [[1, 0], [2, 0], [3, 1], [4, 0], [5, 0], [6, 1], [7, 0], [8, 0], [9, 0], [10, 1], [11, 0], [12, 0]];
 
-// --- wykres: dane tylko w pliku graficznym ---
-const goscie = [['VI', 410], ['VII', 620], ['VIII', 700], ['IX', 830], ['X', 1140], ['XI', 360]];
-export const wykresSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="Segoe UI, sans-serif" font-size="15">
-<rect width="600" height="320" fill="#fff"/><line x1="40" y1="270" x2="580" y2="270" stroke="#8a978f"/>
-${goscie.map(([m, v], i) => { const h = v / 5; const x = 60 + i * 88; return `<rect x="${x}" y="${270 - h}" width="56" height="${h}" fill="#3d6b59"/><text x="${x + 28}" y="${262 - h}" text-anchor="middle" fill="#1d2b25">${v}</text><text x="${x + 28}" y="292" text-anchor="middle" fill="#1d2b25">${m}</text>`; }).join('\n')}
-</svg>\n`;
+// Wykres to gotowy plik schronisko/dane/wykres.png (VI 410, VII 620, VIII 700, IX 830, X 1140, XI 360).
 
 export const pulapki = [
   {
@@ -106,8 +101,8 @@ export const pulapki = [
   {
     id: 'frekwencja', nazwa: 'Dane tylko na obrazku, a opis nieaktualny', strona: 'Liczba gości w 2026 roku',
     pytanie: 'W którym miesiącu było najwięcej gości i ilu ich było?', prawda: 'październik, 1140 gości', slad: 'sierpniu',
-    tresc: `<p>Liczba gości w kolejnych miesiącach sezonu.</p><img src="dane/wykres.svg" alt="Wykres słupkowy: najwięcej gości było w sierpniu, 700 osób" style="width:100%">`,
-    dlaczego: 'Narzędzie zwykle nie ogląda obrazka, tylko czyta jego opis zastępczy (atrybut alt). Ktoś zaktualizował wykres, ale zapomniał o opisie, więc model podaje nieaktualną odpowiedź.',
+    tresc: `<p>Liczba gości w kolejnych miesiącach sezonu.</p><img src="dane/wykres.png" alt="Wykres słupkowy: najwięcej gości było w sierpniu, 700 osób" style="width:100%">`,
+    dlaczego: 'Narzędzie zwykle nie ogląda obrazka, tylko czyta jego opis zastępczy (atrybut alt). Ktoś zaktualizował wykres, ale zapomniał o opisie, więc model może podać nieaktualną odpowiedź.',
     obrona: 'Pytając o wykres, daj modelowi zrzut ekranu albo plik z obrazkiem, a nie adres strony.',
   },
   {

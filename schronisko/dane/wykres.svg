@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="Segoe UI, sans-serif" font-size="15">
-<rect width="600" height="320" fill="#fff"/><line x1="40" y1="270" x2="580" y2="270" stroke="#8a978f"/>
-<rect x="60" y="188" width="56" height="82" fill="#3d6b59"/><text x="88" y="180" text-anchor="middle" fill="#1d2b25">410</text><text x="88" y="292" text-anchor="middle" fill="#1d2b25">VI</text>
-<rect x="148" y="146" width="56" height="124" fill="#3d6b59"/><text x="176" y="138" text-anchor="middle" fill="#1d2b25">620</text><text x="176" y="292" text-anchor="middle" fill="#1d2b25">VII</text>
-<rect x="236" y="130" width="56" height="140" fill="#3d6b59"/><text x="264" y="122" text-anchor="middle" fill="#1d2b25">700</text><text x="264" y="292" text-anchor="middle" fill="#1d2b25">VIII</text>
-<rect x="324" y="104" width="56" height="166" fill="#3d6b59"/><text x="352" y="96" text-anchor="middle" fill="#1d2b25">830</text><text x="352" y="292" text-anchor="middle" fill="#1d2b25">IX</text>
-<rect x="412" y="42" width="56" height="228" fill="#3d6b59"/><text x="440" y="34" text-anchor="middle" fill="#1d2b25">1140</text><text x="440" y="292" text-anchor="middle" fill="#1d2b25">X</text>
-<rect x="500" y="198" width="56" height="72" fill="#3d6b59"/><text x="528" y="190" text-anchor="middle" fill="#1d2b25">360</text><text x="528" y="292" text-anchor="middle" fill="#1d2b25">XI</text>
-</svg>

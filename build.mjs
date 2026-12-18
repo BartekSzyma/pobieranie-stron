@@ -1,6 +1,6 @@
 // node build.mjs - generuje schronisko/*.html oraz index.html z pulapki.mjs i wyniki.json
 import fs from 'node:fs';
-import { pulapki, dodatkowe, miejsca, wykresSvg } from './pulapki.mjs';
+import { pulapki, dodatkowe, miejsca } from './pulapki.mjs';
 
 export const ADRES = 'https://bartekszyma.github.io/pobieranie-stron/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -30,7 +30,6 @@ ${p.tresc}
 fs.mkdirSync('schronisko/dane', { recursive: true });
 for (const p of [...pulapki, ...dodatkowe]) fs.writeFileSync(`schronisko/${p.id}.html`, podstrona(p));
 fs.writeFileSync('schronisko/dane/miejsca.json', JSON.stringify(miejsca, null, 1));
-fs.writeFileSync('schronisko/dane/wykres.svg', wykresSvg);
 fs.writeFileSync('schronisko/styl.css', `*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:#1d2b25;background:#fff}
 header{background:#2c4f42;color:#fff;padding:12px 20px;font-weight:600}main{padding:8px 20px 20px;max-width:760px}h1{font-size:24px;line-height:1.25}h2{font-size:17px}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #d8dfdb}
