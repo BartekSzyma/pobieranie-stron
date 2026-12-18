@@ -9,11 +9,16 @@ const plik = 'surowe-odpowiedzi.json';
 const out = fs.existsSync(plik) ? JSON.parse(fs.readFileSync(plik, 'utf8')) : {};
 const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'pytania-'));
 const pytaj = (p) => new Promise((ok) => {
-  const c = spawn('claude', ['-p', '--model', 'sonnet', '--output-format', 'json', '--tools', 'WebFetch', '--allowedTools', 'WebFetch', '--strict-mcp-config'], { cwd, shell: process.platform === 'win32' });
+  const c = spawn('claude', ['-p', '--model', 'sonnet', '--output-format', 'stream-json', '--verbose', '--tools', 'WebFetch', '--allowedTools', 'WebFetch', '--strict-mcp-config'], { cwd, shell: process.platform === 'win32' });
   let s = '', e = '';
   c.stdout.on('data', (d) => (s += d)); c.stderr.on('data', (d) => (e += d));
   c.on('close', (kod) => {
-    try { const j = JSON.parse(s); out[p.id] = { data: new Date().toISOString(), odpowiedz: j.result, modele: Object.keys(j.modelUsage ?? {}), tury: j.num_turns, blad: j.is_error, koszt: j.total_cost_usd }; }
+    try {
+      const linie = s.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+      const j = linie.find((l) => l.type === 'result');
+      const kroki = linie.filter((l) => l.type === 'assistant').flatMap((l) => l.message.content).filter((c) => c.type === 'tool_use').map((c) => ({ narzedzie: c.name, ...c.input }));
+      out[p.id] = { data: new Date().toISOString(), odpowiedz: j.result, kroki, modele: Object.keys(j.modelUsage ?? {}), blad: j.is_error };
+    }
     catch { out[p.id] = { blad: true, kod, stderr: e.slice(0, 500), stdout: s.slice(0, 500) }; }
     console.log(p.id, '=>', JSON.stringify(out[p.id])); ok();
   });

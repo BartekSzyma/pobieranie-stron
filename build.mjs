@@ -106,7 +106,7 @@ details{margin-top:14px;background:var(--panel);border:1px solid var(--linia);bo
 <ol>
 <li>Spójrz na jasny podgląd i odpowiedz na pytanie.</li>
 <li>Skopiuj pytanie z adresem i wklej je do swojego modelu. Użyj nowej rozmowy do każdego pytania.</li>
-<li>Porównaj odpowiedzi, a potem rozwiń wyjaśnienie. Nie podawaj modelowi adresu tej strony, bo są tu rozwiązania.</li>
+<li>Porównaj odpowiedzi, a potem rozwiń wyjaśnienie. Nie podawaj modelowi adresu tej strony, bo są tu rozwiązania. Jeśli odpowiedź jest zaskakująco dobra, zapytaj, skąd pochodzi: kod przykładów leży w publicznym repozytorium i model może do niego zajrzeć.</li>
 </ol>
 <h3>Przykłady</h3>
 <ol class="spis">${pulapki.map((p) => `<li><a href="#${p.id}">${p.nazwa}</a></li>`).join('')}</ol>
@@ -116,7 +116,7 @@ ${pulapki.map(sekcja).join('\n')}
 ${wyniki ? `<section id="wyniki">
 <h2>Jak poradził sobie Claude Code</h2>
 <p>${esc(wyniki.opis)}</p>
-<p>Błędnych odpowiedzi: <b>${ile('zle')}</b>, poprawnych: <b>${ile('dobrze')}</b>, przyznań, że danych nie ma: <b>${ile('brak')}</b>. To po jednej próbie na pytanie, więc traktuj wynik jako ilustrację, a nie ranking.</p>
+<p>Błędnych odpowiedzi: <b>${ile('zle')}</b>, poprawnych: <b>${ile('dobrze')}</b>, przyznań, że danych nie ma: <b>${ile('brak')}</b>. W tabeli jest po jednej próbie na pytanie, więc traktuj wynik jako ilustrację, a nie ranking.</p>
 <div class="tabela"><table><tr><th>Przykład</th><th>Prawidłowo</th><th>Wynik</th></tr>
 ${pulapki.map((p) => `<tr><td><a href="#${p.id}">${p.nazwa}</a></td><td>${esc(p.prawda)}</td><td class="${wyniki.proby[p.id]?.werdykt}"><b>${WERDYKT[wyniki.proby[p.id]?.werdykt] ?? '-'}</b></td></tr>`).join('\n')}</table></div>
 </section>` : ''}
