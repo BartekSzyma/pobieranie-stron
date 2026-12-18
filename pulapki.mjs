@@ -101,7 +101,7 @@ export const pulapki = [
   {
     id: 'frekwencja', nazwa: 'Dane tylko na obrazku, a opis nieaktualny', strona: 'Liczba gości w 2026 roku',
     pytanie: 'W którym miesiącu było najwięcej gości i ilu ich było?', prawda: 'październik, 1140 gości', slad: 'sierpniu',
-    tresc: `<p>Liczba gości w kolejnych miesiącach sezonu.</p><img src="dane/wykres.png" alt="Wykres słupkowy: najwięcej gości było w sierpniu, 700 osób" style="width:100%">`,
+    tresc: `<p>Liczba gości w kolejnych miesiącach sezonu.</p><img src="dane/wykres.png" alt="Wykres słupkowy: najwięcej gości było w sierpniu, 700 osób" style="width:100%;max-width:410px">`,
     dlaczego: 'Narzędzie zwykle nie ogląda obrazka, tylko czyta jego opis zastępczy (atrybut alt). Ktoś zaktualizował wykres, ale zapomniał o opisie, więc model może podać nieaktualną odpowiedź.',
     obrona: 'Pytając o wykres, daj modelowi zrzut ekranu albo plik z obrazkiem, a nie adres strony.',
   },

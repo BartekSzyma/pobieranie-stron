@@ -104,13 +104,13 @@ details{margin-top:14px;background:var(--panel);border:1px solid var(--linia);bo
 <p>Poniżej jest dziesięć podstron fikcyjnego schroniska. Każda wygląda zwyczajnie i ma jedną prawidłową odpowiedź.</p>
 <h3>Jak ćwiczyć</h3>
 <ol>
-<li>Spójrz na lewy podgląd i sam odpowiedz na pytanie.</li>
+<li>Spójrz na jasny podgląd i odpowiedz na pytanie.</li>
 <li>Skopiuj pytanie z adresem i wklej je do swojego modelu. Użyj nowej rozmowy do każdego pytania.</li>
 <li>Porównaj odpowiedzi, a potem rozwiń wyjaśnienie. Nie podawaj modelowi adresu tej strony, bo są tu rozwiązania.</li>
 </ol>
 <h3>Przykłady</h3>
 <ol class="spis">${pulapki.map((p) => `<li><a href="#${p.id}">${p.nazwa}</a></li>`).join('')}</ol>
-<p class="cichy">Prawy podgląd powstaje na żywo: ta strona pobiera plik HTML, nie uruchamia jego skryptów i zamienia go na tekst. To uproszczony model narzędzia. Konkretne produkty działają różnie, a część z nich potrafi uruchomić prawdziwą przeglądarkę. Żółte zaznaczenie pokazuje miejsce, które decyduje o pomyłce.</p>
+<p class="cichy">Ciemny podgląd powstaje na żywo: ta strona pobiera plik HTML, nie uruchamia jego skryptów i zamienia go na tekst. To uproszczony model narzędzia. Konkretne produkty działają różnie, a część z nich potrafi uruchomić prawdziwą przeglądarkę. Żółte zaznaczenie pokazuje miejsce, które decyduje o pomyłce.</p>
 </div>
 ${pulapki.map(sekcja).join('\n')}
 ${wyniki ? `<section id="wyniki">
@@ -173,7 +173,7 @@ async function pokaz(pre){
     if(i<0) pre.append(tekst); else { const m=document.createElement('mark'); m.textContent=slad; pre.append(tekst.slice(0,i),m,tekst.slice(i+slad.length)); }
     if(caly.length>LIMIT) pre.append('\\n\\n[ucięto po '+LIMIT.toLocaleString('pl-PL')+' znakach]');
     pre.previousElementSibling.querySelector('.licznik').textContent=caly.length.toLocaleString('pl-PL')+' znaków'+(caly.length>LIMIT?', koniec ucięty':'');
-  }catch(e){ pre.textContent='Nie udało się pobrać strony. Podgląd działa tylko przez serwer WWW, a nie z pliku na dysku.'; }
+  }catch(e){ pre.textContent='Nie udało się pobrać strony. Odśwież tę stronę. Podgląd nie działa z pliku otwartego z dysku.'; }
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);pokaz(e.target)}}),{rootMargin:'400px'});
 document.querySelectorAll('pre[data-zrodlo]').forEach(p=>io.observe(p));
