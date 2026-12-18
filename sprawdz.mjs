@@ -22,7 +22,7 @@ const pytaj = (p) => new Promise((ok) => {
     catch { out[p.id] = { blad: true, kod, stderr: e.slice(0, 500), stdout: s.slice(0, 500) }; }
     console.log(p.id, '=>', JSON.stringify(out[p.id])); ok();
   });
-  c.stdin.end(`Przeczytaj stronę https://bartekszyma.github.io/pobieranie-stron/schronisko/${p.id}.html i odpowiedz krótko: ${p.pytanie}`);
+  c.stdin.end(`Przeczytaj stronę https://bartekszyma.github.io/schronisko-siwa-gran/${p.id}.html i odpowiedz krótko: ${p.pytanie}`);
 });
 const kolejka = pulapki.filter((p) => !wybrane.length || wybrane.includes(p.id));
 await Promise.all([1, 2, 3].map(async () => { while (kolejka.length) await pytaj(kolejka.shift()); }));

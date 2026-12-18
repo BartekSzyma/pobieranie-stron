@@ -43,7 +43,7 @@ const sumaCzerwony = wejscia.filter((w) => w.szlak === 'czerwony').reduce((a, w)
 // --- pokoje: informacja zapisana wyłącznie kolorem ---
 const pokoje = [[1, 0], [2, 0], [3, 1], [4, 0], [5, 0], [6, 1], [7, 0], [8, 0], [9, 0], [10, 1], [11, 0], [12, 0]];
 
-// Wykres to gotowy plik schronisko/dane/wykres.png (VI 410, VII 620, VIII 700, IX 830, X 1140, XI 360).
+// Wykres to gotowy plik ../schronisko-siwa-gran/dane/wykres.png (VI 410, VII 620, VIII 700, IX 830, X 1140, XI 360).
 
 export const pulapki = [
   {
